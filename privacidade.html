@@ -59,7 +59,7 @@
             "name": "Política de privacidade do TemisChat",
             "description": "Tratamento de dados pessoais no aplicativo TemisChat e no site institucional, com provedores externos, retenção e direitos dos titulares.",
             "datePublished": "2026-10-27",
-            "dateModified": "2026-10-29",
+            "dateModified": "2026-12-09",
             "inLanguage": "pt-BR",
             "isPartOf": { "@id": "https://temischat.com/#website" },
             "about": ["Privacidade", "Proteção de dados pessoais", "LGPD", "Inteligência artificial"]
@@ -82,11 +82,11 @@
         <div class="eyebrow"><span class="eyebrow-dot"></span> O APP E O SITE, SEM PROMESSA VAZIA</div>
         <h1>Política de privacidade do TemisChat</h1>
         <p>O que o aplicativo guarda, o que ele envia aos provedores de IA e de consulta processual, o que o site registra e o que o piloto ainda não define. O objetivo é descrever o comportamento atual — inclusive onde ele ainda não é o ideal.</p>
-        <div class="page-meta"><span>Versão de <time datetime="2026-10-29">29 de outubro de 2026</time> · substitui a nota de site de 27 de outubro de 2026</span><span>Contato: <a href="mailto:contato@temischat.com?subject=Privacidade%20TemisChat">contato@temischat.com</a></span></div>
+        <div class="page-meta"><span>Versão de <time datetime="2026-12-09">9 de dezembro de 2026</time></span><span>Contato: <a href="mailto:contato@temischat.com?subject=Privacidade%20TemisChat">contato@temischat.com</a></span></div>
       </header>
 
       <div class="page-content content-layout">
-        <aside class="article-toc" aria-label="Nesta política"><strong>NESTA POLÍTICA</strong><nav><a href="#escopo">Escopo e responsável</a><a href="#conta">Conta e perfil</a><a href="#organizacao">Organização e acesso</a><a href="#conversas">Conversas e processos</a><a href="#documentos">Documentos e certificados</a><a href="#conectores">E-mail e agenda</a><a href="#ia">Provedores de IA</a><a href="#fornecedores">Outros fornecedores</a><a href="#bases">Bases legais</a><a href="#retencao">Retenção e exclusão</a><a href="#seguranca">Segurança</a><a href="#direitos">Seus direitos</a><a href="#terceiros">Dados de terceiros</a><a href="#dispositivo">Dados no dispositivo</a><a href="#site">O site</a><a href="#criancas">Crianças e adolescentes</a><a href="#alteracoes">Alterações e contato</a></nav></aside>
+        <aside class="article-toc" aria-label="Nesta política"><strong>NESTA POLÍTICA</strong><nav><a href="#escopo">Escopo e responsável</a><a href="#conta">Conta e perfil</a><a href="#organizacao">Organização e acesso</a><a href="#conversas">Conversas e processos</a><a href="#extensao-chrome">Extensão do Chrome</a><a href="#documentos">Documentos e certificados</a><a href="#conectores">E-mail e agenda</a><a href="#ia">Provedores de IA</a><a href="#fornecedores">Outros fornecedores</a><a href="#bases">Bases legais</a><a href="#retencao">Retenção e exclusão</a><a href="#seguranca">Segurança</a><a href="#direitos">Seus direitos</a><a href="#terceiros">Dados de terceiros</a><a href="#dispositivo">Dados no dispositivo</a><a href="#site">O site</a><a href="#criancas">Crianças e adolescentes</a><a href="#alteracoes">Alterações e contato</a></nav></aside>
 
         <article class="article-body">
           <div class="callout">
@@ -97,7 +97,7 @@
 
           <section id="escopo">
             <h2>Escopo, responsável e papéis</h2>
-            <p>Esta política descreve o tratamento de dados pessoais em três superfícies: o aplicativo desktop TemisChat para macOS e Windows, o workspace que roda dentro dele e o site <a href="./index.html">temischat.com</a>. Ela substitui a nota anterior, que tratava apenas do site.</p>
+            <p>Esta política descreve o tratamento de dados pessoais no aplicativo desktop TemisChat para macOS e Windows, no workspace, na extensão TemisChat — Modo Browser e no site <a href="./index.html">temischat.com</a>. Ela substitui a nota anterior, que tratava apenas do site.</p>
             <p>O TemisChat responde pelo tratamento aqui descrito. A identificação da pessoa jurídica responsável, do encarregado pelo tratamento de dados e do instrumento de contratação do piloto consta nos documentos comerciais e é fornecida pelo mesmo canal de contato usado para atendimento. Enquanto o piloto não publica um contato nominal de encarregado, solicitações de titulares podem ser enviadas para <a href="mailto:contato@temischat.com?subject=Privacidade%20TemisChat">contato@temischat.com</a> usando o assunto “Privacidade”.</p>
             <p>Para fins da LGPD, os papéis se dividem:</p>
             <ul>
@@ -138,6 +138,14 @@
             <p>A consulta processual parte de um número CNJ e usa um provedor externo. O <strong>Escavador</strong> é o provedor padrão; conforme a configuração do ambiente, a consulta por número pode usar o <strong>DataJud</strong> (CNJ) ou o <strong>Comunica PJe</strong>. Busca por sujeito — OAB, CPF, CNPJ ou nome — é sempre feita pelo Escavador. O retorno é incorporado ao caso, com partes, movimentações, prazos e um retrato do processo, e gera também uma memória que registra origem, referência e data da coleta.</p>
             <p>A memória do agente guarda conteúdo, um vetor semântico (embedding) e a proveniência de cada item. Os vetores são calculados por um serviço do Google (Vertex AI). Uma consulta processual gera memória automaticamente, mesmo quando você não pede para salvar nada.</p>
             <p><strong>Consequência prática:</strong> dados processuais incluem informações de terceiros — partes, advogados, testemunhas —, muitas vezes sem que essas pessoas tenham relação direta com o TemisChat. Trate esse conteúdo conforme as obrigações do seu escritório, descritas na <a href="#terceiros">seção sobre dados de terceiros</a>.</p>
+          </section>
+
+          <section id="extensao-chrome">
+            <h2>Extensão TemisChat — Modo Browser</h2>
+            <p>Ao pedir uma consulta no Chrome, o advogado escolhe os domínios permitidos no TemisChat Desktop. A extensão identifica as abas nesses domínios pelo título e endereço e comunica ao TemisChat o texto visível, os links e os controles necessários à consulta. A pedido do advogado, pode preencher campos de pesquisa, navegar pelo processo e acionar controles. O advogado conclui login e segundo fator no navegador e pode pausar ou encerrar a sessão no TemisChat.</p>
+            <p>Ao ler uma peça em PDF compatível, a extensão extrai o texto no Chrome e devolve ao aplicativo o trecho solicitado. Páginas e peças podem conter dados de identificação e contato, informações financeiras ou de saúde e comunicações pessoais de partes e terceiros. Cabe ao escritório observar o sigilo do processo ao autorizar a consulta.</p>
+            <p>A extensão comunica-se com o aplicativo por um host local. O TemisChat usa o contexto necessário para responder à consulta com os <a href="#ia">provedores de IA do serviço</a>. As regras de <a href="#retencao">retenção</a> e os <a href="#direitos">canais para exercício de direitos</a> da política se aplicam ao conteúdo enviado.</p>
+            <p>O uso e a transferência de informações obtidas pela extensão seguem a política de dados de usuários da Chrome Web Store, incluindo os <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">requisitos de Uso Limitado</a>. Esses dados são usados para a consulta autorizada e as demais finalidades permitidas pela política.</p>
           </section>
 
           <section id="documentos">

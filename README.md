@@ -9,32 +9,37 @@ Landing page for TemisChat, a desktop legal-intelligence workspace.
 - `seguranca.html`: implemented controls and publicly documented limitations.
 - `privacidade.html`: privacy policy for the desktop app, workspace and website.
 - `termos-de-servico.html`: pilot terms of service and professional responsibility.
-- `notas-de-versao.html`: live version, date and notes from the official release CDN.
+- `notas-de-versao.html`: published app version, date, and download options.
 
 ## Run locally
 
-This repository is a framework-free, responsive static site:
+The site is served statically, including the checked-in landing assets:
 
 ```sh
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080`. Motion respects `prefers-reduced-motion`, no build step is required, and there are no external JavaScript dependencies.
+Open `http://localhost:8080`. Motion respects `prefers-reduced-motion`.
 
-`MEDICAO.md` documents the local `dataLayer` events and the manual Search Console/analytics setup. No analytics data leaves the browser in the current implementation.
+The homepage and interactive product demo are in `src/`. With the frontend dependencies
+available, run `npm run build` after changing those files and include the rebuilt
+`assets/landing/landing.js` and `assets/landing/landing.css` with the source changes.
+The existing HTML pages and their shared styles continue to be served directly.
+
+`MEDICAO.md` documents the local `dataLayer` events and the manual Search Console/analytics setup. The homepage forwards these events through Google Tag Manager when configured.
 
 ## Release metadata
 
 Downloads always use the official release CDN. The buttons are static links to
 the versionless installers under `temischat/latest/`; on load the page reads
 `latest.json` (live when the bucket CORS allows it, otherwise the packaged
-fallback) to show version, build and date, and to append the build id to every
+fallback) to show the version and date, and to append the build id to every
 installer URL (`?v=<build>`). The query string matters because the filenames
 never change: without it, a browser or edge cache can keep answering with the
 installer from a previous release even after CI republishes the object.
 
 Run `node sync-release.mjs` after every release to refresh
-`assets/release-latest.json` — version, date, notes and the build id parsed from
+`assets/release-latest.json` — version, date and the build id parsed from
 the manifest notes. This fallback is what visitors see while the CDN manifest
 is not readable cross-origin, so it must be regenerated before deploying.
 

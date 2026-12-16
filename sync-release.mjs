@@ -12,7 +12,7 @@ if (!version || !pubDate) throw new Error("Release manifest is missing version o
 
 // Several builds share the public version (0.2.10) until a milestone bumps it,
 // so the commit suffix in the notes is what tells two releases apart. The
-// landing labels the download with it and appends it to the versionless URLs
+// landing appends it to the versionless URLs
 // so a cached copy from a previous release cannot answer the request.
 const buildMatch = notes.match(/\bBuild\s+([0-9a-f]{7,40})\b/i);
 const build =
@@ -23,7 +23,6 @@ const build =
 const fallback = {
   version,
   pub_date: pubDate,
-  notes,
   ...(build ? { build } : {})
 };
 await writeFile(outputUrl, `${JSON.stringify(fallback, null, 2)}\n`, "utf8");

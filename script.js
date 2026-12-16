@@ -470,14 +470,12 @@
     (async () => {
       const status = document.querySelector("[data-release-status]");
       let manifest;
-      let liveManifest = true;
       try {
         try {
           const response = await fetch("https://temis-chat-releases.temischat.com/temischat/latest/latest.json");
           if (!response.ok) throw new Error(`CDN ${response.status}`);
           manifest = await response.json();
         } catch (cdnError) {
-          liveManifest = false;
           const response = await fetch("./assets/release-latest.json");
           if (!response.ok) throw new Error(`Local release fallback ${response.status}`);
           manifest = await response.json();
@@ -491,7 +489,7 @@
           const versionLabel = label.hasAttribute("data-release-version")
             ? manifest.version
             : `versão ${manifest.version}`;
-          label.textContent = build ? `${versionLabel} · build ${build}` : versionLabel;
+          label.textContent = versionLabel;
         });
         const publishedAt = new Date(manifest.pub_date);
         const formattedDate = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).format(publishedAt);
@@ -499,18 +497,10 @@
           label.textContent = label.hasAttribute("data-release-date") ? formattedDate : `atualizada em ${formattedDate}`;
           if (label instanceof HTMLTimeElement) label.dateTime = manifest.pub_date;
         });
-        const notes = document.querySelector("[data-release-notes]");
-        if (notes && typeof manifest.notes === "string" && manifest.notes.trim()) {
-          notes.textContent = manifest.notes.trim();
-        }
         bustDownloadCaches(stamp);
-        if (status) {
-          status.textContent = liveManifest
-            ? `Versão, build e data carregadas do manifesto oficial da release${build ? ` (build ${build})` : ""}.`
-            : `Exibindo a cópia local da versão ${manifest.version}${build ? ` (build ${build})` : ""}; o manifesto ao vivo não pôde ser lido pelo navegador.`;
-        }
+        if (status) status.textContent = "";
       } catch (error) {
-        if (status) status.textContent = "Não foi possível carregar os metadados agora. Os downloads oficiais continuam disponíveis nesta página.";
+        if (status) status.textContent = "Não foi possível consultar a versão agora. Os downloads oficiais continuam disponíveis nesta página.";
       }
     })();
   }

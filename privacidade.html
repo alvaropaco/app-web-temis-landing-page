@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=20261028-1" />
+    <link rel="stylesheet" href="./styles.css?v=20261216-1" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -79,7 +79,7 @@
     <main class="page-main" id="conteudo" tabindex="-1">
       <header class="page-hero">
         <nav class="breadcrumbs" aria-label="Navegação estrutural"><ol><li><a href="./index.html">Início</a></li><li aria-current="page">Privacidade</li></ol></nav>
-        <div class="eyebrow"><span class="eyebrow-dot"></span> O APP E O SITE, SEM PROMESSA VAZIA</div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> DADOS PESSOAIS</div>
         <h1>Política de privacidade do TemisChat</h1>
         <p>O que o aplicativo guarda, o que ele envia aos provedores de IA e de consulta processual, o que o site registra e o que o piloto ainda não define. O objetivo é descrever o comportamento atual — inclusive onde ele ainda não é o ideal.</p>
         <div class="page-meta"><span>Versão de <time datetime="2026-12-09">9 de dezembro de 2026</time></span><span>Contato: <a href="mailto:contato@temischat.com?subject=Privacidade%20TemisChat">contato@temischat.com</a></span></div>
@@ -109,8 +109,8 @@
 
           <section id="conta">
             <h2>Conta, autenticação e perfil</h2>
-            <p>O cadastro é feito dentro do próprio aplicativo, com e-mail e senha ou com uma conta Google. A autenticação é operada pelo Firebase Authentication, do Google Cloud: as credenciais ficam sob custódia desse provedor e o TemisChat não armazena nem calcula hash de senhas. O servidor verifica o token de identidade emitido pelo Firebase a cada requisição.</p>
-            <p>No piloto <strong>não há verificação de e-mail nem autenticação em dois fatores</strong>. A recuperação de senha é feita pelo fluxo de e-mail do Firebase. A persistência da sessão depende da opção de manter o login no dispositivo, e o armazenamento desse estado é do SDK de autenticação, não do código do produto.</p>
+            <p>O cadastro é feito no aplicativo, com e-mail e senha ou com uma conta Google. O Google é o fornecedor do serviço de login.</p>
+            <p>O login do piloto não inclui verificação de e-mail ou confirmação em duas etapas. Você pode recuperar sua senha por e-mail e escolher se quer manter a conta aberta naquele computador.</p>
             <p>O perfil profissional pode conter nome, e-mail de contato, avatar, <strong>número e UF da OAB</strong>, áreas de atuação, tribunais, objetivos, ferramentas declaradas e preferências de resposta. Esses campos alimentam o contexto enviado ao agente — inclusive o número da OAB, que pode ser incluído nas instruções do sistema em cada turno.</p>
             <p>O assistente de primeiros passos grava as respostas localmente no dispositivo, associadas ao identificador da sua conta. Hoje <strong>não existe</strong> painel de papéis administrativos, convites de equipe ou troca entre várias organizações.</p>
             <div class="table-scroll" role="region" aria-label="Dados de conta e perfil" tabindex="0">
@@ -128,15 +128,15 @@
 
           <section id="organizacao">
             <h2>Organização, workspace e escopo de acesso</h2>
-            <p>Os dados do produto são organizados em três níveis: organização, workspace e caso. No primeiro acesso de uma conta sem organização associada, o backend cria automaticamente uma organização, um workspace e um caso iniciais para aquela identidade — o workspace inicial recebe o nome “Escritório Piloto”.</p>
-            <p>As consultas aplicam organização, workspace e caso como filtro antes de recuperar qualquer registro ou trecho vetorial. Isso é uma medida de isolamento verificada por testes no repositório, mas <strong>não é uma certificação independente</strong>. Como o escopo é por organização, contas que compartilham a mesma organização compartilham o mesmo escopo de dados; avalie isso antes de conectar uma caixa de e-mail ou inserir documentos de clientes.</p>
+            <p>As informações são organizadas pelo escritório e pelo caso. Se sua conta ainda não estiver vinculada a um escritório, o TemisChat cria um espaço inicial para você.</p>
+            <p>Ao fazer uma consulta, o TemisChat considera as permissões do seu escritório e do caso. Confira quem tem acesso antes de conectar uma caixa compartilhada ou incluir documentos de clientes.</p>
           </section>
 
           <section id="conversas">
             <h2>Conversas, processos e memória</h2>
             <p>O produto grava o título da conversa e o conteúdo das mensagens — sua pergunta e a resposta gerada —, além das citações quando retornadas pelo agente e uma marcação que indica necessidade de revisão humana. Também mantém uma trilha de auditoria com autor, evento e detalhe estruturado para acessos negados e ações consequentes.</p>
-            <p>A consulta processual parte de um número CNJ e usa um provedor externo. O <strong>Escavador</strong> é o provedor padrão; conforme a configuração do ambiente, a consulta por número pode usar o <strong>DataJud</strong> (CNJ) ou o <strong>Comunica PJe</strong>. Busca por sujeito — OAB, CPF, CNPJ ou nome — é sempre feita pelo Escavador. O retorno é incorporado ao caso, com partes, movimentações, prazos e um retrato do processo, e gera também uma memória que registra origem, referência e data da coleta.</p>
-            <p>A memória do agente guarda conteúdo, um vetor semântico (embedding) e a proveniência de cada item. Os vetores são calculados por um serviço do Google (Vertex AI). Uma consulta processual gera memória automaticamente, mesmo quando você não pede para salvar nada.</p>
+            <p>O número CNJ e outros dados necessários à pesquisa podem ser usados para consultar o tribunal no Chrome ou fontes externas disponíveis, como o DataJud (CNJ), o Diário de Justiça Eletrônico Nacional e o Escavador. Os resultados vinculados ao caso podem incluir partes, movimentações e indicações de prazo.</p>
+            <p>A memória do escritório guarda informações e suas referências para consultas futuras. O serviço de IA do Google pode receber conteúdo para ajudar a encontrá-lo depois. Uma consulta processual pode guardar dados automaticamente.</p>
             <p><strong>Consequência prática:</strong> dados processuais incluem informações de terceiros — partes, advogados, testemunhas —, muitas vezes sem que essas pessoas tenham relação direta com o TemisChat. Trate esse conteúdo conforme as obrigações do seu escritório, descritas na <a href="#terceiros">seção sobre dados de terceiros</a>.</p>
           </section>
 
@@ -144,14 +144,14 @@
             <h2>Extensão TemisChat — Modo Browser</h2>
             <p>Ao pedir uma consulta no Chrome, o advogado escolhe os domínios permitidos no TemisChat Desktop. A extensão identifica as abas nesses domínios pelo título e endereço e comunica ao TemisChat o texto visível, os links e os controles necessários à consulta. A pedido do advogado, pode preencher campos de pesquisa, navegar pelo processo e acionar controles. O advogado conclui login e segundo fator no navegador e pode pausar ou encerrar a sessão no TemisChat.</p>
             <p>Ao ler uma peça em PDF compatível, a extensão extrai o texto no Chrome e devolve ao aplicativo o trecho solicitado. Páginas e peças podem conter dados de identificação e contato, informações financeiras ou de saúde e comunicações pessoais de partes e terceiros. Cabe ao escritório observar o sigilo do processo ao autorizar a consulta.</p>
-            <p>A extensão comunica-se com o aplicativo por um host local. O TemisChat usa o contexto necessário para responder à consulta com os <a href="#ia">provedores de IA do serviço</a>. As regras de <a href="#retencao">retenção</a> e os <a href="#direitos">canais para exercício de direitos</a> da política se aplicam ao conteúdo enviado.</p>
+            <p>O TemisChat pode enviar o conteúdo necessário aos <a href="#ia">serviços de IA</a> para responder à consulta. A esta informação se aplicam as regras de <a href="#retencao">guarda dos dados</a> e os <a href="#direitos">canais para exercício de direitos</a>.</p>
             <p>O uso e a transferência de informações obtidas pela extensão seguem a política de dados de usuários da Chrome Web Store, incluindo os <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">requisitos de Uso Limitado</a>. Esses dados são usados para a consulta autorizada e as demais finalidades permitidas pela política.</p>
           </section>
 
           <section id="documentos">
             <h2>Documentos, imagens e certificados</h2>
-            <p>O upload é feito por URL assinada: o arquivo vai do seu computador para um armazenamento de objetos compatível com S3, e a API não recebe nem intermedeia os bytes. No banco relacional ficam os metadados — nome, tipo, tamanho, situação de indexação e a referência do objeto. O texto extraído é dividido em trechos, com vetores semânticos e a árvore do documento.</p>
-            <p>Quando você anexa conteúdo a uma conversa, parte dele é enviada ao provedor de IA configurado: até quatro imagens de aproximadamente 2 MB cada, codificadas em base64, e até 30.000 caracteres de texto de documento por turno.</p>
+            <p>Os arquivos enviados são armazenados pelo serviço. São guardados também nome, tipo e tamanho do arquivo. O TemisChat prepara o texto para facilitar buscas por trechos em consultas futuras.</p>
+            <p>Ao anexar documentos ou imagens a uma conversa, trechos e imagens podem ser enviados ao serviço de IA usado para responder.</p>
             <p>O recurso de certificado digital recebe um arquivo <code>.pfx</code> ou <code>.p12</code> e a senha correspondente para consultar autos junto ao provedor processual. Nessa operação, o certificado e a senha trafegam pela memória do serviço, <strong>não são gravados em banco, não são registrados em log e não retornam nas respostas</strong>. A tela de configuração solicita a senha do certificado para essa finalidade específica — confirme o contexto antes de informá-la. O assistente de primeiros passos não pede senha, PIN ou chave privada.</p>
           </section>
 
@@ -160,19 +160,19 @@
             <p>Os conectores são configurados <strong>por organização</strong>, uma conta de cada tipo. Todos os membros da mesma organização veem o mesmo status de conexão, e as ações são registradas em nome de quem executa o turno.</p>
             <p><strong>E-mail:</strong> aceita IMAP/SMTP com senha ou OAuth do Google e da Microsoft. Os escopos pedidos permitem ler e enviar mensagens (Gmail somente leitura e envio; Microsoft leitura e escrita de correio). O conector lê apenas a caixa de entrada, considera até 25 mensagens por consulta e trunca o corpo em 30.000 caracteres.</p>
             <p><strong>Agenda:</strong> apenas por OAuth do Google ou da Microsoft, com permissão de leitura e de criação de eventos.</p>
-            <p>As credenciais são cifradas com AES-256-GCM, usando a organização como dado associado, e não são devolvidas nas respostas. Enviar e-mail e criar evento são tratados como ações externas: o turno é interrompido e <strong>nada é executado sem aprovação no chat</strong>. Leituras, envios e recusas ficam na trilha de auditoria.</p>
+            <p>Os dados de acesso às contas conectadas são protegidos. O envio de e-mail e a criação de eventos exigem aprovação no chat. O TemisChat registra leituras, envios e recusas.</p>
             <p><strong>Consequência prática:</strong> ao conectar uma caixa compartilhada do escritório, mensagens lidas em um turno podem ser enviadas ao provedor de IA configurado, e o acesso fica disponível para a organização inteira.</p>
           </section>
 
           <section id="ia">
             <h2>Provedores de IA e o que sai do ambiente</h2>
-            <p>A arquitetura chama provedores externos por endpoints compatíveis com a API da OpenAI. A configuração do piloto prevê <strong>OpenAI, DeepSeek e Gemini</strong>, com um modelo principal e um de fallback. Componentes de síntese jurídica e o cálculo de vetores semânticos usam o <strong>Google Vertex AI</strong>. O provedor, o modelo e a região podem variar por ambiente.</p>
+            <p>O TemisChat usa serviços de IA de fornecedores como OpenAI, DeepSeek e Google. O fornecedor e o local em que os dados são tratados podem variar de acordo com o recurso utilizado.</p>
             <p>Em cada turno, o conteúdo enviado inclui as instruções do sistema — que trazem seu nome, o número da OAB, a organização e, quando há caso em contexto, partes, movimentações e prazos —, até as oito últimas mensagens da conversa, trechos de memória e de documentos recuperados como apoio e os anexos descritos acima.</p>
             <div class="table-scroll" role="region" aria-label="Provedores externos e dados enviados" tabindex="0">
               <table class="info-table">
                 <thead><tr><th>Provedor</th><th>Para quê</th><th>O que pode ser enviado</th></tr></thead>
                 <tbody>
-                  <tr><td>OpenAI, DeepSeek, Gemini</td><td>Conversa, análise e respostas em streaming</td><td>Pergunta, últimas mensagens, contexto do caso, trechos de memória e documentos, imagens anexadas</td></tr>
+                  <tr><td>OpenAI, DeepSeek, Gemini</td><td>Conversa e análise jurídica</td><td>Pergunta, últimas mensagens, contexto do caso, trechos de memória e documentos, imagens anexadas</td></tr>
                   <tr><td>Google Vertex AI</td><td>Síntese jurídica e vetores semânticos</td><td>Pergunta, trechos de lei recuperados e texto dos documentos para indexação</td></tr>
                   <tr><td>Escavador, DataJud, Comunica PJe</td><td>Consulta processual</td><td>Número CNJ, OAB, CPF, CNPJ ou nome consultado e, no caso de autos, o certificado digital</td></tr>
                   <tr><td>Google (Firebase)</td><td>Autenticação</td><td>E-mail, identificador da conta e token de sessão</td></tr>
@@ -217,13 +217,13 @@
               </table>
             </div>
             <p>Fora esses prazos, <strong>não há expiração automática definida</strong> para conversas, memórias, documentos, vetores e auditoria. O piloto também não publica uma política de backup e recuperação; se isso for requisito para o seu escritório, peça a matriz aplicável ao seu ambiente antes de iniciar o uso.</p>
-            <p>Não há exclusão autoatendida de conta, conversa, documento ou memória. Pedidos de eliminação e de encerramento são tratados por atendimento: escreva para <a href="mailto:contato@temischat.com?subject=Solicita%C3%A7%C3%A3o%20de%20privacidade%20TemisChat">contato@temischat.com</a>. O escopo, a identidade e os prazos são confirmados no atendimento e no instrumento de contratação. Não publicamos “retenção zero” nem prazos universais, porque a implementação atual não sustenta essa afirmação.</p>
+            <p>Para pedir o encerramento da conta ou a eliminação dos dados associados, escreva para <a href="mailto:contato@temischat.com">contato@temischat.com</a>. A equipe confirma sua identidade, o alcance do pedido e os prazos aplicáveis.</p>
           </section>
 
           <section id="seguranca">
             <h2>Segurança</h2>
-            <p>O piloto aplica controles específicos: verificação de token em cada requisição, filtro por organização, workspace e caso nas consultas, credenciais de conectores cifradas com AES-256-GCM, URLs assinadas para upload e download de documentos, trilha de auditoria para acessos negados e ações consequentes, e aprovação humana obrigatória antes de qualquer ação externa.</p>
-            <p>As atualizações do aplicativo são verificadas por assinatura (minisign) e o build para macOS é assinado e notarizado; o instalador para Windows ainda não possui assinatura Authenticode. <strong>Não há criptografia ponta a ponta</strong>, certificação independente ou auditoria de segurança publicada. Nenhum método de transmissão ou armazenamento é totalmente infalível.</p>
+            <p>O aplicativo verifica o acesso à conta e aos casos, protege os dados de acesso às contas conectadas e registra ações relevantes. O envio de e-mails e a criação de eventos exigem aprovação.</p>
+            <p>O aplicativo verifica a origem das atualizações. Use os links de download do site oficial. <strong>Não há criptografia ponta a ponta</strong>, certificação independente ou auditoria de segurança publicada. Nenhum método de transmissão ou armazenamento é totalmente infalível.</p>
             <p>A descrição completa, com o que varia por ambiente e o que deve ser confirmado antes de usar dados reais, está na <a href="./seguranca.html">página de segurança e tratamento de dados</a>.</p>
             <p>Caso ocorra um incidente de segurança relevante que possa afetar dados pessoais sob responsabilidade do TemisChat, a comunicação será feita pelos canais de contato cadastrados, conforme a LGPD e o instrumento de contratação aplicável.</p>
           </section>
@@ -253,7 +253,7 @@
           <section id="site">
             <h2>O que o site faz</h2>
             <p>O site institucional não possui formulário de cadastro e não cria conta no navegador. Ao escolher “Fale conosco”, você abre seu próprio aplicativo de e-mail; os dados enviados são os que você decidir incluir na mensagem. Evite enviar dados processuais, documentos de clientes, senhas ou outras informações sensíveis no primeiro contato.</p>
-            <p>A infraestrutura de hospedagem e entrega pode processar informações técnicas necessárias para responder às requisições, proteger o serviço e diagnosticar falhas, como endereço IP, data e hora, URL solicitada e dados do navegador. As páginas carregam fontes do Google Fonts e, na homepage e nas notas de versão, consultam o manifesto da release no CDN oficial de downloads.</p>
+            <p>Para exibir a página, proteger o serviço e investigar falhas, serviços de hospedagem, fontes e downloads podem receber seu endereço IP, a data e a hora da visita, a página acessada e informações do navegador.</p>
             <p>O site não implementa cookies próprios de publicidade e não cria perfil de navegação entre sites. Alguns links registram cliques em uma estrutura de memória chamada <code>dataLayer</code> — por exemplo, os cliques em “Baixar” e nos canais de contato. Desde 18/11/2026, <strong>a página inicial carrega o Google Tag Manager</strong>, que consome esses eventos e pode encaminhá-los ao Google (inclusive via Google Analytics) junto com dados como URL visitada, página de origem, dispositivo e navegador; as ferramentas configuradas no contêiner podem definir cookies ou identificadores semelhantes sob domínio do Google. Nas demais páginas, os eventos continuam existindo apenas durante a sessão.</p>
             <p>Os eventos enviados contêm apenas rótulos de interface (nome do botão, seção da página, arquivo de instalador escolhido) — nunca conteúdo de conversas, processos, documentos ou dados de conta. A base legal e o mecanismo de consentimento para essa medição estão em avaliação pelo responsável; esta política será atualizada quando forem definidos.</p>
           </section>
@@ -281,8 +281,8 @@
     <footer class="site-footer section-wrap">
       <a class="brand footer-brand" href="./index.html" translate="no"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27 8v7.7c0 6.4-4.5 10.4-11 12.8C9.5 26.1 5 22.1 5 15.7V8L16 3.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M16 8v14M10.5 11.5h11M11 12l-4 6h8l-4-6ZM21 12l-4 6h8l-4-6ZM12 22h8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>temis<span class="brand-light">chat</span></span></a>
       <p>Inteligência jurídica com contexto.</p>
-      <div class="footer-right"><span>© <span id="year">2026</span> TemisChat</span><nav class="footer-links" aria-label="Links institucionais"><a href="./guia-copiloto-juridico.html">Guia</a><a href="./seguranca.html">Segurança</a><a href="./privacidade.html" aria-current="page">Privacidade</a><a href="./termos-de-servico.html">Termos</a><a href="./notas-de-versao.html">Notas de versão</a><a href="mailto:contato@temischat.com" data-track="contact_email" data-track-location="footer">Contato</a></nav></div>
+      <div class="footer-right"><span>© <span id="year">2026</span> TemisChat</span><nav class="footer-links" aria-label="Links institucionais"><a href="./guia-copiloto-juridico.html">Guia</a><a href="./seguranca.html">Segurança</a><a href="./privacidade.html" aria-current="page">Privacidade</a><a href="./termos-de-servico.html">Termos</a><a href="./notas-de-versao.html">Versão do app</a><a href="mailto:contato@temischat.com" data-track="contact_email" data-track-location="footer">Contato</a></nav></div>
     </footer>
-    <script src="./script.js?v=20261028-1"></script>
+    <script src="./script.js?v=20261216-1"></script>
   </body>
 </html>

@@ -466,7 +466,7 @@
     if (pill) pill.hidden = false;
   }
 
-  if (document.querySelector("#dl-version, [data-release-latest]")) {
+  const initializeRelease = () => {
     (async () => {
       const status = document.querySelector("[data-release-status]");
       let manifest;
@@ -503,6 +503,12 @@
         if (status) status.textContent = "Não foi possível consultar a versão agora. Os downloads oficiais continuam disponíveis nesta página.";
       }
     })();
+  };
+
+  if (document.querySelector("#dl-version, [data-release-latest], a[data-asset]")) {
+    initializeRelease();
+  } else if (document.body.hasAttribute("data-landing")) {
+    window.addEventListener("temis:landing-ready", initializeRelease, { once: true });
   }
 
   // Restrained pointer parallax on desktop.

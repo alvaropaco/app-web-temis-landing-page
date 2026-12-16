@@ -13,15 +13,20 @@ Landing page for TemisChat, a desktop legal-intelligence workspace.
 
 ## Run locally
 
-This repository is a framework-free, responsive static site:
+The site is served statically, including the checked-in landing assets:
 
 ```sh
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080`. Motion respects `prefers-reduced-motion`, no build step is required, and there are no external JavaScript dependencies.
+Open `http://localhost:8080`. Motion respects `prefers-reduced-motion`.
 
-`MEDICAO.md` documents the local `dataLayer` events and the manual Search Console/analytics setup. No analytics data leaves the browser in the current implementation.
+The homepage and interactive product demo are in `src/`. With the frontend dependencies
+available, run `npm run build` after changing those files and include the rebuilt
+`assets/landing/landing.js` and `assets/landing/landing.css` with the source changes.
+The existing HTML pages and their shared styles continue to be served directly.
+
+`MEDICAO.md` documents the local `dataLayer` events and the manual Search Console/analytics setup. The homepage forwards these events through Google Tag Manager when configured.
 
 ## Release metadata
 
